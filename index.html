@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diya you are amazing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --txt:#f5f7fa; --muted:#c9ccdc; --accent:#ffd166; --accent2:#7bc9ff;
+      --card:#12121a; --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --step--1: clamp(0.85rem, 0.8rem + 0.3vw, 0.95rem);
+      --step-0:  clamp(1.00rem, 0.9rem + 0.6vw, 1.10rem);
+      --step-1:  clamp(1.15rem, 1.0rem + 1.0vw, 1.25rem);
+      --step-2:  clamp(1.35rem, 1.1rem + 1.6vw, 1.6rem);
+      --step-3:  clamp(1.8rem, 1.3rem + 3vw, 2.4rem);
+      --step-4:  clamp(2.2rem, 1.6rem + 4vw, 3.4rem);
+      --step-5:  clamp(2.8rem, 1.8rem + 6vw, 4.2rem);
+    }
+    *{box-sizing:border-box}
+    html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: Poppins, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+
+  background:
+    
+    linear-gradient(rgba(0,0,0,0.40), rgba(0,0,0,0.40)),
+    url("assets/background.png") no-repeat center 22%;
+  background-size: cover;                                
+} 
+
+/* Keep fixed only for big screens (avoids iOS jank) */
+@media (min-width: 1024px){
+  html, body { background-attachment: fixed; }
+}
+
+/* On phones, pull faces even more into view */
+@media (max-width: 600px){
+  html, body { background-position: center 35%; }  /* try 30–45% as needed */
+}
+
+
+    @media (min-width:1024px){ html,body{ background-attachment:fixed } }
+    @media (max-width:600px){ html,body{ background-position:center center } }
+    header{min-height:60dvh;display:grid;place-items:center;text-align:center;padding:clamp(40px,6vw,72px) 16px;position:relative;overflow:hidden}
+    .hero{max-width:min(960px,94vw);padding:clamp(18px,2.5vw,28px);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    h1{font:700 var(--step-5) 'Dancing Script',cursive;line-height:1.05;margin:0 0 8px;display:flex;align-items:center;gap:12px;justify-content:center}
+    .icon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent);filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+    .sub{font-size:var(--step-1);color:var(--muted);margin:0 0 clamp(14px,2.5vw,22px)}
+    .btn{border:none;border-radius:999px;padding:clamp(12px,1.8vw,14px) clamp(16px,2.6vw,22px);font-size:var(--step-0);cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:.25s transform;min-height:44px}
+    .btn:hover{transform:translateY(-2px)} .btn.primary{background:linear-gradient(135deg,var(--accent),#ffe29f);color:#2a2a2a} .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.18)}
+    section{padding:clamp(32px,6vw,56px) 16px} .container{max-width:1000px;margin:0 auto}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,22px)}
+    .daily-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(14px,3.5vw,20px)} @media (max-width:900px){.daily-wrap{grid-template-columns:1fr}}
+    .msg{font-size:var(--step-2);line-height:1.6;font-weight:600} .msg .badge{display:inline-block;margin-left:8px;font-size:.7em;padding:.2em .6em;border:1px solid rgba(255,255,255,.35);border-radius:999px;opacity:.9}
+    .stamp{opacity:.85;font-size:var(--step--1);margin-top:6px}
+    .tools{display:flex;gap:clamp(8px,2vw,12px);flex-wrap:wrap;margin-top:clamp(12px,2.6vw,18px)}
+    .aside{display:grid;gap:clamp(8px,2.4vw,12px)} .aside .mini{background:linear-gradient(180deg,rgba(123,201,255,.12),rgba(255,255,255,.03));border:1px solid rgba(123,201,255,.25);padding:clamp(12px,2.4vw,16px);border-radius:14px;font-size:var(--step-0)}
+    footer{padding:clamp(24px,4vw,40px) 16px;color:#c9c9df;text-align:center;font-size:var(--step--1)}
+    .confetti{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+    .confetti span{position:absolute;width:10px;height:14px;background:#ffd166;opacity:.9;top:0;left:50%;transform:translateX(-50%);animation:drop 2.4s linear forwards;will-change:transform}
+    .confetti span:nth-child(even){background:#7bc9ff}
+    @keyframes drop{to{transform:translate(var(--x,0),110vh) rotate(540deg)}}
+    /* Center the daily message card in the viewport */
+    :root {
+  --txt: #ffffff;       /* default text color */
+  --muted: #ffffff;     /* muted text also white */
+  --accent: #ffd166;    /* soft gold for headings & highlights */
+  --accent2: #7bc9ff;   /* calm blue accent (optional for buttons) */
+}
+
+/* Headings stand out in gold */
+h1, h2, h3 {
+  color: var(--accent);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+/* Body, messages, and smaller text stay pure white */
+body, p, .msg, .sub, .mini, .stamp {
+  color: var(--txt);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8); /* keeps readable on light bg */
+}
+
+/* Buttons */
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), #ffe29f);
+  color: #2a2a2a !important;  /* dark text on gold button */
+}
+.btn.ghost {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>
+        <span class="icon" aria-hidden="true"><img src="assets/radha-krishna.svg" alt="" width="40" height="40"/></span>
+        Achieve All Your Goals, and Enjoy a Joyful, Peaceful Journey 💙 
+      </h1>
+      <p class="sub">With Krishna’s Grace, May Your Journey Be Peaceful, Happy, and Always Shine ✨</p>
+      <div class="tools">
+        <button class="btn primary" id="copyBtn">Copy today's message</button>
+        <button class="btn ghost" id="shareBtn">Share this page</button>
+        <button class="btn ghost" id="toggleBirthdayBtn" style="display:none">Show daily message instead</button>
+      </div>
+    </div>
+    <div class="confetti" aria-hidden="true" id="confetti"></div>
+  </header>
+  <section>
+    <div class="container daily-wrap">
+      <div class="card">
+        <div class="stamp" id="dateLabel">—</div>
+        <div class="msg" id="dailyMessage">Loading…</div>
+        
+      </div>
+      
+    </div>
+  </section>
+  <footer>Made with love by Eshwar 💙</footer>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    // ===== Config =====
+    const FRIEND_NAME = "Diya";
+    const TIMEZONE = "Asia/Kolkata";
+    const START_ANCHOR = "2025-09-27";
+    const BIRTHDAY_MONTH = 9, BIRTHDAY_DAY = 27;
+
+    const BIRTHDAY_MESSAGE = `Happy Birthday, ${FRIEND_NAME}! 🎂
+Krishna's blessings always with you—may this year bring peace, top ranks, and a healer's touch to every life you meet. 💙🕉️`;
+
+    const MESSAGES = [
+  
+  "Happy 22nd Birthday, my best friend 🎂—you’re truly one of a kind.",
+  "Like Krishna’s flute, your life brings peace and harmony. 🎶",
+  "You’re destined to heal lives 👩‍⚕️💙.",
+  "Being the  daughter makes you the jewel of your family. 💎",
+  "You’re introverted, but the ones who know you, know your magic. 🌙",
+  "Dispclined in academics and life . 🌟",
+  "Long hair, long patience, strong spirit. ✨",
+  "Just like your father, you’ll inspire many as a doctor.",
+  "Your belief in God keeps your soul peaceful. 🙏",
+  "Even with our little fights, you’re always my best friend. 💙",
+  "Your family must be proud every single day. ❤️",
+  "Simplicity is your beauty. 🌸",
+  "Talking with you feels like home, safe and real. 🏡",
+  "Your dedication proves you’ll succeed in everything you do. 🚀",
+  "Like Krishna protects devotees, blessings protect you always. 🌼",
+  "Few friends, but you make every bond precious. 💎",
+  "You’re emotional, but that makes you beautifully human. 💕",
+  "May your journey as a doctor be filled with wisdom and kindness. 👩‍⚕️",
+  "Behind your calmness is a strong, determined soul.",
+  "You’ll always shine, both in career and in life. ✨",
+  "Every day you inspire me with your discipline.",
+  "22 years of spreading love, joy, and inspiration. 🎉",
+  "Your silence speaks louder than many words. 🌙",
+  "The world is lucky to have you. 🌍",
+  "May Krishna bless you with endless happiness and peace. 🙌",
+  "You are proof that introverts can have the brightest energy.",
+  "Family is your temple, and you are its light. 🪔",
+  "Our friendship survives every fight—we’re unbreakable.",
+  "You may not like crowds, but you’re never alone—you’re cherished.",
+  "Every step you take is guided by blessings. ✨",
+  "With your kindness, you’ll heal hearts as well as bodies.",
+  "Your dreams are big, but your heart is bigger. 💕",
+  "You carry your values and ambitions with equal grace. 🌸",
+  "Success will always follow your hard work. 🚀",
+  "May your bond with Krishna always give you strength. 🙏",
+  "You prove that happiness comes from within, not outside. 🌻",
+  "You’re both ambitious and grounded—a rare mix.",
+  "You’re the daughter every parent prays for. ❤️",
+  "Keep shining, keep believing—the best is yet to come. 🌟",
+  "Thank you for being you—rare, real, and unforgettable. 💫",
+  "Vegetarian heart, compassionate soul—that’s your strength. 🌿",
+  "You may not like parties, but your presence is celebration enough. 🎉",
+  "Sensitive souls like yours make the world softer. 🌸",
+  "Not Gen Z—you’re timeless, graceful, classic. 🌙",
+  "Temples give you peace, and you give peace to others. 🕉️",
+  "You don’t travel outside much, but your dreams travel far.",
+  "Your calmness is louder than any noise.",
+  "You’re humble even as a topper—that’s your real success. 🌟",
+  "You’re emotional, but that’s what makes you deeply caring. ❤️",
+  "You’re focused, career-driven, and still full of heart.",
+  "You’re proof that less friends means more loyalty. 💎",
+  "You’re not loud, but your energy is powerful.",
+  "Your connection to your family is your biggest blessing. 🏡",
+  "Your faith makes you unshakable. 🙏",
+  "Long hair, long journey ahead—filled with light. ✨",
+  "Your bond with me survives every up and down. 💙",
+  "You don’t chase trends—you live by values. 🌸",
+  "Simplicity and discipline make you shine brighter. 🌟",
+  "You’re an introvert, yet a warm soul to those you trust. 🌙",
+  "Krishna surely smiles seeing your pure heart. 🌼",
+  /* 🌟 New motivational/success-focused lines */
+  "May your future be filled with great achievements and the joy of healing many lives. 👩‍⚕️🌟",
+  "Every challenge is just another step towards your dreams—keep going strong! 💪",
+  "You are building not just a career, but a legacy of kindness and success. ✨",
+  "With focus and faith, no dream is too far for you to achieve. 🌸",
+  "Your success will inspire not just your family, but everyone around you. 🌟",
+  "Krishna’s blessings will guide you to excel in studies, career, and life. 🙏",
+  "Each day takes you closer to becoming the amazing doctor you’re meant to be. 👩‍⚕️",
+  "Your determination makes impossible things possible. 🚀",
+  "Dreams become reality for those who believe like you do. 🌼",
+  "You’re not just chasing success—you’re destined for it. 💎",
+  "Your dedication will light up hospitals, homes, and hearts in the future. 🏥💙",
+  "One day you’ll look back and see that every sacrifice shaped your success. 🌟",
+  "With courage and faith, your dreams will bloom into reality. 🌸",
+  "The world is waiting for your brilliance as a healer and achiever. 🌍✨",
+  "Stay strong, stay focused—success is already on your path. 🚀"
+
+
+    ];
+
+    // ===== Elements (with null checks)
+    const nameEl = document.getElementById('friendName');
+    const dateLabel = document.getElementById('dateLabel');
+    const msgEl = document.getElementById('dailyMessage');
+    const copyBtn = document.getElementById('copyBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const toggleBirthdayBtn = document.getElementById('toggleBirthdayBtn');
+
+    if (nameEl) nameEl.textContent = FRIEND_NAME;
+
+    // ===== Date helpers with fallback if Intl throws
+    function toZonedDate(dateLike){
+      try {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: TIMEZONE, year:'numeric', month:'2-digit', day:'2-digit', weekday:'long'
+        });
+        const parts = Object.fromEntries(fmt.formatToParts(dateLike).map(p=>[p.type,p.value]));
+        const y = +parts.year, m = +parts.month, d = +parts.day;
+        return { y, m, d, label:`${parts.weekday}, ${parts.day}-${parts.month}-${parts.year}`,
+                 iso:`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}` };
+      } catch (e) {
+        // Fallback: use local date
+        const d = new Date(dateLike);
+        const y = d.getFullYear(), m = d.getMonth()+1, day = d.getDate();
+        return { y, m, d:day, label: d.toDateString(),
+                 iso:`${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}` };
+      }
+    }
+
+    function daysSinceAnchor(z){
+      const anchor = new Date(`${START_ANCHOR}T00:00:00`);
+      const cur = new Date(`${z.iso}T00:00:00`);
+      const msPerDay = 86400000;
+      return Math.floor((cur - anchor)/msPerDay);
+    }
+
+    function pickMessageFor(z){
+      if (!MESSAGES || !MESSAGES.length) return "(No messages yet — add some in the script!)";
+      const n = daysSinceAnchor(z);
+      const idx = ((n % MESSAGES.length) + MESSAGES.length) % MESSAGES.length;
+      return MESSAGES[idx];
+    }
+
+    function isBirthday(z){ return z.m === BIRTHDAY_MONTH && z.d === BIRTHDAY_DAY; }
+
+    let viewDate = (()=> {
+      const url = new URL(location.href);
+      const q = url.searchParams.get('d');
+      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return new Date(`${q}T12:00:00`);
+      return new Date();
+    })();
+
+    let showBirthdaySpecial = true;
+
+    function render(){
+      const z = toZonedDate(viewDate);
+      if (dateLabel) dateLabel.textContent = z.label;
+
+      if (msgEl) {
+        if (isBirthday(z) && showBirthdaySpecial) {
+          msgEl.innerHTML = `${BIRTHDAY_MESSAGE.replace(/\n/g,'<br>')} <span class="badge">🎂 Birthday Special</span>`;
+          if (toggleBirthdayBtn) { toggleBirthdayBtn.style.display = ''; toggleBirthdayBtn.textContent = 'Show daily message instead'; }
+        } else {
+          msgEl.textContent = pickMessageFor(z);
+          if (toggleBirthdayBtn) {
+            if (isBirthday(z)) { toggleBirthdayBtn.style.display = ''; toggleBirthdayBtn.textContent = 'Show birthday message'; }
+            else { toggleBirthdayBtn.style.display = 'none'; }
+          }
+        }
+      }
+
+      // This can throw on file:// in some browsers; guard it
+      try { history.replaceState(null, '', `?d=${z.iso}`); } catch {}
+    }
+
+    // ===== Wire up buttons safely
+    if (document.getElementById('todayBtn')) {
+      document.getElementById('todayBtn').onclick = ()=>{ viewDate = new Date(); showBirthdaySpecial = true; render(); };
+    }
+    if (document.getElementById('prevBtn')) {
+      document.getElementById('prevBtn').onclick = ()=>{ viewDate = new Date(viewDate.getTime()-86400000); render(); };
+    }
+    if (document.getElementById('nextBtn')) {
+      document.getElementById('nextBtn').onclick = ()=>{ viewDate = new Date(viewDate.getTime()+86400000); render(); };
+    }
+    if (copyBtn) {
+      copyBtn.onclick = async ()=> {
+        try { await navigator.clipboard.writeText(document.getElementById('dailyMessage').innerText);
+          copyBtn.textContent = 'Copied! ✅'; setTimeout(()=>copyBtn.textContent = "Copy today's message", 1200);
+        } catch { alert('Copy failed — select and copy manually.'); }
+      };
+    }
+    if (shareBtn) {
+      shareBtn.onclick = async ()=> {
+        const z = toZonedDate(viewDate);
+        const url = `${location.origin}${location.pathname}?d=${z.iso}`;
+        if (navigator.share) { try { await navigator.share({title:`Message for ${FRIEND_NAME}`, text: msgEl?.innerText, url}); } catch {} }
+        else { try { await navigator.clipboard.writeText(url); shareBtn.textContent='Link copied! 🔗'; setTimeout(()=>shareBtn.textContent='Share this page',1200);} catch { alert(url); } }
+      };
+    }
+    if (toggleBirthdayBtn) {
+      toggleBirthdayBtn.onclick = ()=>{ showBirthdaySpecial = !showBirthdaySpecial; render(); };
+    }
+
+    render();
+  } catch (err) {
+    // If something still fails, show the error visibly
+    const el = document.getElementById('dailyMessage');
+    if (el) el.textContent = 'Error loading message: ' + err.message;
+    console.error(err);
+  }
+});
+</script>
+
+</body>
+</html>
